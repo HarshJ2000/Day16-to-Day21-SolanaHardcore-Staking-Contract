@@ -1,16 +1,21 @@
+pub mod state;
+pub mod instructions;
+
 use anchor_lang::prelude::*;
+use instructions::*;
 
 declare_id!("9ZPWpH3A4ZfJhcyEXd6dXa1zHPFLFoHoZYWLM7JgaDES");
 
 #[program]
 pub mod day16_to_day21_staking_protocol {
+
     use super::*;
 
-    pub fn initialize(ctx: Context<Initialize>) -> Result<()> {
-        msg!("Greetings from: {:?}", ctx.program_id);
-        Ok(())
+    pub fn initialize_stake_pool(
+        ctx: Context<InitializeStakePool>,
+        reward_rate: u64,
+    ) -> Result<()> {
+        instructions::initialize_stake_pool(ctx, reward_rate)
     }
 }
 
-#[derive(Accounts)]
-pub struct Initialize {}
