@@ -1,5 +1,5 @@
-pub mod state;
 pub mod instructions;
+pub mod state;
 
 use anchor_lang::prelude::*;
 use instructions::*;
@@ -17,5 +17,8 @@ pub mod day16_to_day21_staking_protocol {
     ) -> Result<()> {
         instructions::initialize_stake_pool(ctx, reward_rate)
     }
-}
 
+    pub fn stake(ctx: Context<Stake>, amount: u64) -> Result<()> {
+        instructions::stake(ctx, amount)
+    }
+}
