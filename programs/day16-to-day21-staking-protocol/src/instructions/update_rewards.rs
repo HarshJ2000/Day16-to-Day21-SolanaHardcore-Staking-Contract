@@ -11,7 +11,7 @@ pub fn update_rewards(user: &mut Account<UserStake>, pool: &Account<StakingPool>
         return Ok(());
     }
 
-    let time_elapsed = now - user.last_stake_timestamp;
+    let time_elapsed = now.checked_sub(user.last_stake_timestamp).unwrap_or(0);
 
     let pending_reward = user
         .amount

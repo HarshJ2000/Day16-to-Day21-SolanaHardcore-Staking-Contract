@@ -1,12 +1,15 @@
 use anchor_lang::prelude::*;
 use anchor_spl::token::{self, Token, TokenAccount, Transfer};
 
+use crate::instructions::update_rewards;
 use crate::state::staking_pool::StakingPool;
 use crate::state::user_stake::UserStake;
 
 pub fn stake(ctx: Context<Stake>, amount: u64) -> Result<()> {
     let pool = &mut ctx.accounts.staking_pool;
     let user_stake = &mut ctx.accounts.user_stake;
+
+    update_rewards(user_stake, pool)?;
 
     user_stake.owner = ctx.accounts.user.key();
     user_stake.staking_pool = pool.key();
